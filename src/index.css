@@ -1,0 +1,364 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  /* Fonts */
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Caveat', cursive;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Warm Paper Bento (Light Theme Tokens) */
+  --bg-canvas: #F5F4EF;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEDE6;
+  --bg-lavender: #F0EEFA;
+  --highlight-ai: #E6E3FA;
+  --highlight-ai-border: #8B7EE8;
+  --border-subtle: #E6E3DA;
+  --border-strong: #D4CFC2;
+  --text-primary: #141413;
+  --text-secondary: #57544D;
+  --text-muted: #78746B;
+  --accent: #E5352B;
+  --accent-soft: rgba(229, 53, 43, 0.10);
+  --accent-halo: rgba(229, 53, 43, 0.22);
+
+  /* Radii & Shadows */
+  --radius-sm: 12px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.04), 0 10px 28px -14px rgba(20, 20, 19, 0.08);
+  --shadow-float: 0 12px 32px -8px rgba(20, 20, 19, 0.14), 0 2px 6px rgba(20, 20, 19, 0.06);
+
+  /* Motion */
+  --dur-fast: 150ms;
+  --dur-med: 240ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  /* Pure Black & Charcoal Dark Theme (Instagram / Snapchat style) */
+  --bg-canvas: #000000;
+  --bg-surface: #121212;
+  --bg-subtle: #1C1C1C;
+  --bg-lavender: #161616;
+  --highlight-ai: #262626;
+  --highlight-ai-border: #A3A3A3;
+  --border-subtle: #262626;
+  --border-strong: #363636;
+  --text-primary: #F5F5F5;
+  --text-secondary: #A8A8A8;
+  --text-muted: #737373;
+  --accent: #FFFFFF;
+  --accent-soft: rgba(255, 255, 255, 0.12);
+  --accent-halo: rgba(255, 255, 255, 0.20);
+
+  --shadow-card: 0 8px 28px -12px rgba(0, 0, 0, 0.75);
+  --shadow-float: 0 16px 40px -10px rgba(0, 0, 0, 0.85);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    transition: background-color var(--dur-med) var(--ease-out), color var(--dur-med) var(--ease-out);
+  }
+
+  .dark body,
+  html.dark body {
+    background-color: #000000;
+    background-image: none;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm Paper Bento & Dark Glass Cards */
+.echo-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.echo-card-lg {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(12px);
+}
+
+.echo-float-card {
+  background: #FFFFFF;
+  border: 1px solid #E6E3DA;
+  border-radius: 16px;
+  box-shadow: var(--shadow-float);
+}
+
+.dark .echo-float-card {
+  background: #1C1C1C;
+  border-color: #2E2E2E;
+}
+
+/* AI-Inferred Lavender Selection Highlight with 4 tiny square handles */
+.ai-highlight {
+  position: relative;
+  display: inline-block;
+  background-color: var(--highlight-ai);
+  color: var(--text-primary);
+  padding: 0.08em 0.38em;
+  border-radius: 4px;
+  border: 1px solid rgba(139, 126, 232, 0.45);
+}
+
+.dark .ai-highlight {
+  border-color: #404040;
+}
+
+.ai-highlight::before,
+.ai-highlight::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--highlight-ai-border);
+  border-radius: 1px;
+}
+
+.ai-highlight::before {
+  top: -3px;
+  left: -3px;
+}
+
+.ai-highlight::after {
+  bottom: -3px;
+  right: -3px;
+}
+
+.ai-handle-tr,
+.ai-handle-bl {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--highlight-ai-border);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.ai-handle-tr {
+  top: -3px;
+  right: -3px;
+}
+
+.ai-handle-bl {
+  bottom: -3px;
+  left: -3px;
+}
+
+.dark .ai-highlight::before,
+.dark .ai-highlight::after,
+.dark .ai-handle-tr,
+.dark .ai-handle-bl {
+  background: #121212;
+}
+
+/* Login Screen: Pure Colorless Transparent Liquid Display */
+.fluted-backdrop {
+  position: relative;
+  overflow-x: hidden;
+  background: transparent;
+  background-color: #FFFFFF;
+}
+
+.fluted-glass-frame {
+  position: relative;
+  border-radius: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.04),
+    0 24px 64px -24px rgba(0, 0, 0, 0.12);
+}
+
+.fluted-ribs {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.34) 0px,
+    rgba(255, 255, 255, 0.02) 4px,
+    rgba(0, 0, 0, 0.025) 14px,
+    rgba(0, 0, 0, 0.055) 17px,
+    rgba(255, 255, 255, 0.28) 18px
+  );
+}
+
+.fluted-orb-amber-left {
+  position: absolute;
+  top: -18%;
+  left: -10%;
+  width: 40%;
+  height: 54%;
+  border-radius: 60% 40% 55% 45% / 45% 60% 40% 55%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.30) 0%, rgba(125, 211, 252, 0.16) 50%, transparent 74%);
+  filter: blur(44px);
+  pointer-events: none;
+  animation: liquid-morph 18s ease-in-out infinite alternate;
+}
+
+.fluted-orb-amber-right {
+  position: absolute;
+  top: -12%;
+  right: -12%;
+  width: 38%;
+  height: 52%;
+  border-radius: 44% 56% 42% 58% / 58% 42% 58% 42%;
+  background: radial-gradient(circle, rgba(125, 211, 252, 0.34) 0%, rgba(56, 189, 248, 0.14) 50%, transparent 74%);
+  filter: blur(48px);
+  pointer-events: none;
+  animation: liquid-morph-reverse 21s ease-in-out infinite alternate;
+}
+
+.fluted-orb-blue-center {
+  position: absolute;
+  bottom: -24%;
+  left: 22%;
+  width: 56%;
+  height: 46%;
+  border-radius: 56% 44% 62% 38% / 48% 52% 48% 52%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.24) 0%, rgba(186, 230, 253, 0.22) 52%, transparent 76%);
+  filter: blur(52px);
+  pointer-events: none;
+  animation: liquid-morph 19s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes liquid-morph {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 58% 42% 65% 35% / 44% 58% 42% 56%;
+  }
+  50% {
+    transform: translate3d(22px, -16px, 0) scale(1.07) rotate(6deg);
+    border-radius: 42% 58% 46% 54% / 58% 42% 56% 44%;
+  }
+  100% {
+    transform: translate3d(-14px, 14px, 0) scale(0.98) rotate(-4deg);
+    border-radius: 52% 48% 38% 62% / 48% 56% 44% 52%;
+  }
+}
+
+@keyframes liquid-morph-reverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    border-radius: 42% 58% 38% 62% / 56% 40% 60% 44%;
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.06) rotate(-7deg);
+    border-radius: 60% 40% 54% 46% / 44% 58% 42% 56%;
+  }
+  100% {
+    transform: translate3d(16px, -12px, 0) scale(1.02) rotate(5deg);
+    border-radius: 48% 52% 60% 40% / 52% 46% 54% 48%;
+  }
+}
+
+@keyframes liquid-sheen {
+  0% {
+    background-position: 0% 25%;
+  }
+  100% {
+    background-position: 100% 75%;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.echo-animate-in {
+  animation: card-enter var(--dur-med) var(--ease-out) both;
+}
+
+/* Dotted Connector Motif */
+.echo-dot-node {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-halo);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Secondary near-black pill button (Section 12.2) */
+.echo-pill-dark {
+  background-color: #141413;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.echo-pill-dark:hover {
+  opacity: 0.88;
+}
+.dark .echo-pill-dark {
+  background-color: #F5F5F5;
+  color: #000000;
+}
+
+/* Reduced motion compliance (Section 12.4) */
+@media (prefers-reduced-motion: reduce) {
+  .liquid-blob-1,
+  .liquid-blob-2,
+  .liquid-blob-3,
+  .fluted-ribs,
+  .fluted-orb-amber-left,
+  .fluted-orb-amber-right,
+  .fluted-orb-blue-center,
+  .echo-animate-in {
+    animation: none !important;
+    transition: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}

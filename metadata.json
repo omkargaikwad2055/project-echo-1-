@@ -1,0 +1,6 @@
+{
+  "name": "Project ECHO",
+  "description": "Organizational Counterfactual Memory — capture decisions, rejected alternatives, and assumptions, detect changed conditions, and resurface abandoned options with role-isolated Hidden Vault security.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
